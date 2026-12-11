@@ -2,13 +2,28 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Sparkles, Flame, Utensils, Calendar, MessageSquare, Clock } from "lucide-react";
+import {
+  Sparkles,
+  Flame,
+  Utensils,
+  Calendar,
+  MessageSquare,
+  Clock,
+  RefreshCw,
+  Check,
+  PlusCircle,
+  Droplets,
+  Activity,
+} from "lucide-react";
 import {
   calculateDailyTargets,
   DietType,
-  generateDailyMealPlan,
   GoalType,
+  MEAL_DATABASE,
+  MealItem,
 } from "@/lib/nutrition";
+
+const SLOTS: Array<MealItem["slot"]> = ["Breakfast", "Lunch", "Snack", "Dinner"];
 
 export default function MealStudioPage() {
   const [age, setAge] = useState(26);
@@ -19,48 +34,126 @@ export default function MealStudioPage() {
   const [goal, setGoal] = useState<GoalType>("weight_loss");
   const [diet, setDiet] = useState<DietType>("balanced");
 
+  const [slotIndex, setSlotIndex] = useState<Record<string, number>>({
+    Breakfast: 0,
+    Lunch: 0,
+    Snack: 0,
+    Dinner: 0,
+  });
+  const [loggedIds, setLoggedIds] = useState<Record<string, boolean>>({});
+
   const targets = useMemo(
     () => calculateDailyTargets({ age, gender, weightKg, heightCm, activity, goal }),
     [age, gender, weightKg, heightCm, activity, goal]
   );
 
-  const mealPlan = useMemo(() => generateDailyMealPlan(diet), [diet]);
+  const bmi = useMemo(() => {
+    const hM = Math.max(1, heightCm) / 100;
+    return (weightKg / (hM * hM)).toFixed(1);
+  }, [weightKg, heightCm]);
+
+  const waterLiters = useMemo(() => (weightKg * 0.033).toFixed(1), [weightKg]);
+
+  const mealPlan = useMemo(() => {
+    return SLOTS.map((slot) => {
+      const options = MEAL_DATABASE.filter((m) => m.slot === slot && m.diet.includes(diet));
+      const pool = options.length > 0 ? options : MEAL_DATABASE.filter((m) => m.slot === slot);
+      const idx = (slotIndex[slot] || 0) % pool.length;
+      return pool[idx];
+    });
+  }, [diet, slotIndex]);
 
   const totalPlanCalories = mealPlan.reduce((sum, m) => sum + m.calories, 0);
   const totalProtein = mealPlan.reduce((sum, m) => sum + m.protein, 0);
   const totalCarbs = mealPlan.reduce((sum, m) => sum + m.carbs, 0);
   const totalFats = mealPlan.reduce((sum, m) => sum + m.fats, 0);
 
+  function swapMeal(slot: MealItem["slot"]) {
+    setSlotIndex((prev) => ({ ...prev, [slot]: (prev[slot] || 0) + 1 }));
+  }
+
+  function logMealToTracker(meal: MealItem) {
+    try {
+      const key = "nutriplan_tracker_v1";
+      const raw = localStorage.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : { entries: [], water: 4 };
+      const nextEntries = [
+        {
+          id: crypto.randomUUID(),
+          name: meal.name,
+          calories: meal.calories,
+          protein: meal.protein,
+          carbs: meal.carbs,
+          fats: meal.fats,
+        },
+        ...(Array.isArray(parsed.entries) ? parsed.entries : []),
+      ];
+      localStorage.setItem(key, JSON.stringify({ entries: nextEntries, water: parsed.water ?? 4 }));
+      setLoggedIds((prev) => ({ ...prev, [meal.id]: true }));
+      setTimeout(() => {
+        setLoggedIds((prev) => ({ ...prev, [meal.id]: false }));
+      }, 2000);
+    } catch {
+      // ignore
+    }
+  }
+
   return (
     <div className="space-y-6">
-      {/* Hero Banner */}
-      <section className="rounded-2xl bg-[#064E3B] px-6 py-7 text-white shadow-md sm:px-8">
+      {/* Clinical Wellness Hero Banner */}
+      <section className="rounded-2xl bg-gradient-to-r from-[#064E3B] to-[#047857] px-6 py-7 text-white shadow-md sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-200">
-              <Sparkles className="h-3.5 w-3.5" /> Personalized Nutrition Studio
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-100">
+              <Sparkles className="h-3.5 w-3.5" /> Clinical-Grade Nutrition Studio
             </span>
             <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Smart Food &amp; Nutritionist Planner
+              NutriPlan AI – Food &amp; Nutritionist Planner
             </h1>
-            <p className="mt-1 text-sm text-emerald-100/90">
-              Calculate your daily calorie &amp; macro targets and generate a tailored meal plan in seconds.
+            <p className="mt-1 text-sm text-emerald-50/90">
+              Calculate your exact daily targets, swap personalized meals, and track every calorie effortlessly.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/tracker"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/25"
             >
               <Flame className="h-3.5 w-3.5" /> Calorie Tracker
             </Link>
             <Link
               href="/planner"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-[#064E3B] transition hover:bg-emerald-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-[#064E3B] shadow-sm transition hover:bg-emerald-50"
             >
               <Calendar className="h-3.5 w-3.5" /> Weekly Planner
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Quick Health Metrics Bar */}
+      <section className="grid gap-4 sm:grid-cols-4">
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Daily Target</p>
+          <p className="mt-1 text-2xl font-bold text-[#064E3B]">{targets.calories} kcal</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Macro Split</p>
+          <p className="mt-1 text-sm font-bold text-slate-800">
+            {targets.protein}g P · {targets.carbs}g C · {targets.fats}g F
+          </p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <Activity className="h-3.5 w-3.5 text-emerald-600" /> Estimated BMI
+          </p>
+          <p className="mt-1 text-2xl font-bold text-slate-900">{bmi}</p>
+        </div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <Droplets className="h-3.5 w-3.5 text-emerald-600" /> Hydration Goal
+          </p>
+          <p className="mt-1 text-2xl font-bold text-slate-900">{waterLiters} L / day</p>
         </div>
       </section>
 
@@ -144,7 +237,7 @@ export default function MealStudioPage() {
                   onClick={() => setGoal(g.id as GoalType)}
                   className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     goal === g.id
-                      ? "bg-[#064E3B] text-white"
+                      ? "bg-[#064E3B] text-white shadow-sm"
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50"
                   }`}
                 >
@@ -175,19 +268,6 @@ export default function MealStudioPage() {
                   {d.label}
                 </button>
               ))}
-            </div>
-          </div>
-
-          {/* Calculated Daily Target Card */}
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#064E3B]">
-              Recommended Daily Target
-            </p>
-            <p className="mt-1 text-2xl font-bold text-[#064E3B]">{targets.calories} kcal / day</p>
-            <div className="mt-2 flex gap-4 text-xs font-semibold text-slate-700">
-              <span>Protein: {targets.protein}g</span>
-              <span>Carbs: {targets.carbs}g</span>
-              <span>Fats: {targets.fats}g</span>
             </div>
           </div>
         </div>
@@ -232,10 +312,34 @@ export default function MealStudioPage() {
                 <p className="mt-2 text-xs text-slate-600">
                   <span className="font-semibold">Ingredients:</span> {meal.ingredients.join(" · ")}
                 </p>
-                <div className="mt-2.5 flex gap-3 text-[11px] font-semibold text-slate-600">
-                  <span>Protein: {meal.protein}g</span>
-                  <span>Carbs: {meal.carbs}g</span>
-                  <span>Fats: {meal.fats}g</span>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5">
+                  <div className="flex gap-3 text-[11px] font-semibold text-slate-600">
+                    <span>Protein: {meal.protein}g</span>
+                    <span>Carbs: {meal.carbs}g</span>
+                    <span>Fats: {meal.fats}g</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => swapMeal(meal.slot)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                    >
+                      <RefreshCw className="h-3 w-3" /> Swap
+                    </button>
+                    <button
+                      onClick={() => logMealToTracker(meal)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#064E3B] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-900"
+                    >
+                      {loggedIds[meal.id] ? (
+                        <>
+                          <Check className="h-3 w-3" /> Logged
+                        </>
+                      ) : (
+                        <>
+                          <PlusCircle className="h-3 w-3" /> Log Meal
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
