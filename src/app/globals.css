@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 body {
   background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 45%, #ffffff 100%);
