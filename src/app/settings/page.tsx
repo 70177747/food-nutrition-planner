@@ -1,11 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Settings, Download, Trash2, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Settings, Download, Trash2, ShieldCheck, CheckCircle2, Sun, Moon } from "lucide-react";
+import { applyThemeMode, ThemeMode } from "@/components/ThemeToggle";
 
 export default function SettingsPage() {
   const [message, setMessage] = useState<string | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>("dark");
+
+  useEffect(() => {
+    try {
+      const saved = (localStorage.getItem("nutrimate_theme") as ThemeMode) || "dark";
+      setTheme(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  function handleThemeChange(mode: ThemeMode) {
+    setTheme(mode);
+    applyThemeMode(mode);
+    setMessage(`Theme switched to ${mode === "dark" ? "Dark" : "Light"} mode.`);
+  }
 
   function handleExportData() {
     const data = {
@@ -53,6 +70,34 @@ export default function SettingsPage() {
           <CheckCircle2 className="h-4 w-4 text-[#16A34A]" /> {message}
         </div>
       )}
+
+      <div className="space-y-3 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-[#14532D]">Appearance (Light / Dark Theme)</h2>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => handleThemeChange("dark")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+              theme === "dark"
+                ? "bg-[#14532D] text-white shadow-sm"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            <Moon className="h-4 w-4" /> Dark Theme (Olive Forest)
+          </button>
+          <button
+            type="button"
+            onClick={() => handleThemeChange("light")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+              theme === "light"
+                ? "bg-lime-600 text-white shadow-sm"
+                : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+            }`}
+          >
+            <Sun className="h-4 w-4" /> Light Theme (Warm Ivory)
+          </button>
+        </div>
+      </div>
 
       <div className="space-y-4 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
         <h2 className="text-sm font-bold uppercase tracking-wider text-[#14532D]">Account &amp; Data Controls</h2>
