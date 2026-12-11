@@ -9,6 +9,8 @@ import {
   Square,
   Wand2,
   ShieldAlert,
+  Footprints,
+  Flame,
 } from "lucide-react";
 import { MEAL_DATABASE, MealItem } from "@/lib/nutrition";
 
@@ -35,6 +37,7 @@ const ISSUE_CHIPS = [
 ];
 
 const STORAGE_KEY = "nutrimate_coach_plan_v1";
+const STEPS_STORAGE_KEY = "nutrimate_steps_v1";
 
 function buildCoachPlan(issueText: string, workoutMinutes: string, cuisine: string): GeneratedPlan {
   const q = issueText.toLowerCase();
@@ -101,9 +104,13 @@ export default function CoachPage() {
   const [cuisine, setCuisine] = useState("all");
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
+  const [steps, setSteps] = useState<number>(4500);
+  const stepGoal = 10000;
 
   useEffect(() => {
     try {
+      const savedSteps = localStorage.getItem(STEPS_STORAGE_KEY);
+      if (savedSteps) setSteps(Number(savedSteps) || 0);
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -134,6 +141,25 @@ export default function CoachPage() {
     }
   }
 
+  function updateSteps(nextSteps: number) {
+    const clamped = Math.max(0, Math.min(100000, nextSteps));
+    setSteps(clamped);
+    try {
+      localStorage.setItem(STEPS_STORAGE_KEY, String(clamped));
+    } catch {
+      // ignore
+    }
+  }
+
+  const completedExercises = plan
+    ? plan.exercises.filter((ex) => checked[ex.id]).length
+    : 0;
+  const stepCaloriesBurned = Math.round(steps * 0.04);
+  const workoutCaloriesBurned = completedExercises * 90;
+  const totalCaloriesBurned = stepCaloriesBurned + workoutCaloriesBurned;
+  const distanceKm = (steps * 0.00075).toFixed(2);
+  const stepProgressPct = Math.min(100, Math.round((steps / stepGoal) * 100));
+
   const totalItems = plan ? plan.meals.length + plan.exercises.length : 0;
   const completedCount = plan
     ? [...plan.meals.map((m) => m.id), ...plan.exercises.map((ex) => ex.id)].filter((id) => checked[id]).length
@@ -151,6 +177,77 @@ export default function CoachPage() {
         <p className="mt-1 text-sm text-emerald-100/90">
           Share why you want to diet or your health concern, and follow your personalized daily food + workout checklist.
         </p>
+      </div>
+
+      {/* Full-Day Steps & Calories Burned Tracker */}
+      <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="flex items-center gap-2 text-lg font-bold text-[#14532D]">
+              <Footprints className="h-5 w-5 text-[#16A34A]" /> Full-Day Steps &amp; Calories Burned
+            </h2>
+            <p className="text-xs text-slate-500">
+              Log your steps walked today to estimate distance and total calories burned (steps + checked workouts).
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <div className="rounded-xl bg-emerald-50 px-4 py-2 text-center">
+              <p className="text-[11px] font-semibold text-slate-500">Steps Today</p>
+              <p className="text-lg font-bold text-[#14532D]">{steps.toLocaleString()}</p>
+            </div>
+            <div className="rounded-xl bg-emerald-50 px-4 py-2 text-center">
+              <p className="text-[11px] font-semibold text-slate-500">Distance</p>
+              <p className="text-lg font-bold text-[#14532D]">{distanceKm} km</p>
+            </div>
+            <div className="rounded-xl bg-amber-50 px-4 py-2 text-center">
+              <p className="flex items-center justify-center gap-1 text-[11px] font-semibold text-amber-800">
+                <Flame className="h-3.5 w-3.5 text-amber-600" /> Est. Burned
+              </p>
+              <p className="text-lg font-bold text-amber-900">{totalCaloriesBurned} kcal</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <div className="flex justify-between text-xs font-semibold text-slate-600">
+            <span>{stepProgressPct}% of {stepGoal.toLocaleString()} daily step goal</span>
+            <span>Steps: ~{stepCaloriesBurned} kcal · Workouts: ~{workoutCaloriesBurned} kcal</span>
+          </div>
+          <div className="mt-1.5 h-3 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-[#16A34A] transition-all"
+              style={{ width: `${stepProgressPct}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <input
+            type="number"
+            min={0}
+            step={100}
+            value={steps}
+            onChange={(e) => updateSteps(Number(e.target.value) || 0)}
+            className="w-32 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-900"
+          />
+          {[500, 1000, 2500, 5000].map((inc) => (
+            <button
+              key={inc}
+              type="button"
+              onClick={() => updateSteps(steps + inc)}
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-emerald-100"
+            >
+              +{inc.toLocaleString()} steps
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => updateSteps(0)}
+            className="ml-auto text-xs font-medium text-slate-500 hover:text-red-600"
+          >
+            Reset
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
