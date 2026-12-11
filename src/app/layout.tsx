@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const NAV_LINKS = [
   { href: "/", label: "Dashboard" },
+  { href: "/coach", label: "AI Coach & Exercise" },
   { href: "/planner", label: "Meal Planner" },
   { href: "/tracker", label: "Tracker" },
   { href: "/scanner", label: "Scanner" },

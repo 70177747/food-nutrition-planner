@@ -106,9 +106,17 @@ export default function NutriMateHomePage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-500/30 bg-[#051813]/80 px-4 py-2.5 text-right shadow-sm">
-            <p className="text-xs font-bold text-white">Smart Nutrition.</p>
-            <p className="text-xs font-semibold text-emerald-400">Healthier You. 💚</p>
+          <div className="flex flex-col items-end gap-2">
+            <div className="rounded-xl border border-emerald-500/30 bg-[#051813]/80 px-4 py-2.5 text-right shadow-sm">
+              <p className="text-xs font-bold text-white">Smart Nutrition.</p>
+              <p className="text-xs font-semibold text-emerald-400">Healthier You. 💚</p>
+            </div>
+            <Link
+              href="/coach"
+              className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-emerald-400"
+            >
+              Tell AI Your Goal → Get Diet + Exercise Plan
+            </Link>
           </div>
         </div>
       </section>
