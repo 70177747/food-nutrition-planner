@@ -1,165 +1,251 @@
-export type GoalType = "weight_loss" | "maintenance" | "muscle_gain" | "diabetes_friendly";
-export type DietType = "balanced" | "high_protein" | "vegetarian" | "low_carb";
+export type GoalType = "weight_loss" | "maintenance" | "muscle_gain" | "general_wellness";
+export type DietType = "balanced" | "high_protein" | "vegetarian" | "low_carb" | "halal";
+export type CuisineType = "all" | "pakistani" | "international";
+export type BudgetType = "budget" | "moderate" | "flexible";
+
+export interface UserProfile {
+  name: string;
+  age: number;
+  heightCm: number;
+  weightKg?: number;
+  activity: number;
+  goal: GoalType;
+  diet: DietType;
+  cuisine: CuisineType;
+  budget: BudgetType;
+  allergies: string[];
+  dislikes: string[];
+  consentGiven: boolean;
+}
+
+export const DEFAULT_PROFILE: UserProfile = {
+  name: "Guest User",
+  age: 26,
+  heightCm: 165,
+  weightKg: 64,
+  activity: 1.55,
+  goal: "general_wellness",
+  diet: "balanced",
+  cuisine: "all",
+  budget: "moderate",
+  allergies: [],
+  dislikes: [],
+  consentGiven: false,
+};
 
 export interface MealItem {
   id: string;
   slot: "Breakfast" | "Lunch" | "Snack" | "Dinner";
   name: string;
+  cuisine: "pakistani" | "international";
+  budget: BudgetType;
   calories: number;
   protein: number;
   carbs: number;
   fats: number;
+  fibre: number;
   diet: DietType[];
+  allergens: string[];
   prepMinutes: number;
   ingredients: string[];
+  portionNote: string;
 }
 
 export const MEAL_DATABASE: MealItem[] = [
   {
+    id: "pk-1",
+    slot: "Breakfast",
+    name: "Whole Wheat Roti with Omelette & Plain Yogurt",
+    cuisine: "pakistani",
+    budget: "budget",
+    calories: 360,
+    protein: 18,
+    carbs: 42,
+    fats: 12,
+    fibre: 6,
+    diet: ["balanced", "halal", "high_protein"],
+    allergens: ["eggs", "dairy", "gluten"],
+    prepMinutes: 15,
+    ingredients: ["1 whole wheat chapati (60g)", "2 eggs", "1/2 cup plain dahi (yogurt)", "1 tsp oil", "Onion & tomato"],
+    portionNote: "1 medium chapati + 2-egg omelette + 120g dahi (estimated)",
+  },
+  {
+    id: "pk-2",
+    slot: "Lunch",
+    name: "Masoor Daal, 1 Chapati & Kachumber Salad",
+    cuisine: "pakistani",
+    budget: "budget",
+    calories: 440,
+    protein: 20,
+    carbs: 66,
+    fats: 9,
+    fibre: 12,
+    diet: ["balanced", "vegetarian", "halal"],
+    allergens: ["gluten"],
+    prepMinutes: 25,
+    ingredients: ["1 cup cooked masoor daal", "1 whole wheat chapati", "Cucumber, tomato & onion salad", "1 tsp olive/canola oil"],
+    portionNote: "1 bowl daal (240g) + 1 chapati + fresh salad (estimated)",
+  },
+  {
+    id: "pk-3",
+    slot: "Lunch",
+    name: "Chana Masala with Steamed Basmati Rice",
+    cuisine: "pakistani",
+    budget: "budget",
+    calories: 470,
+    protein: 17,
+    carbs: 74,
+    fats: 10,
+    fibre: 11,
+    diet: ["balanced", "vegetarian", "halal"],
+    allergens: [],
+    prepMinutes: 25,
+    ingredients: ["1 cup boiled chickpeas (chana)", "3/4 cup cooked basmati rice", "Tomato-onion gravy", "Cumin & coriander"],
+    portionNote: "1 bowl chana + 150g cooked rice (estimated)",
+  },
+  {
+    id: "pk-4",
+    slot: "Dinner",
+    name: "Home-Style Chicken Biryani (Light Oil) & Raita",
+    cuisine: "pakistani",
+    budget: "moderate",
+    calories: 520,
+    protein: 32,
+    carbs: 58,
+    fats: 16,
+    fibre: 4,
+    diet: ["balanced", "halal", "high_protein"],
+    allergens: ["dairy"],
+    prepMinutes: 40,
+    ingredients: ["140g bone-in/boneless chicken", "1 cup basmati rice", "1/2 cup cucumber raita", "Whole spices & mint"],
+    portionNote: "1 standard plate (300g) + 100g raita (estimated)",
+  },
+  {
+    id: "pk-5",
+    slot: "Dinner",
+    name: "Aloo Gobi Sabzi with Whole Wheat Roti",
+    cuisine: "pakistani",
+    budget: "budget",
+    calories: 380,
+    protein: 10,
+    carbs: 60,
+    fats: 10,
+    fibre: 9,
+    diet: ["balanced", "vegetarian", "halal"],
+    allergens: ["gluten"],
+    prepMinutes: 25,
+    ingredients: ["1.5 cups cauliflower & potato sabzi", "1 whole wheat roti", "Turmeric, ginger & garlic"],
+    portionNote: "1 bowl sabzi + 1 medium roti (estimated)",
+  },
+  {
+    id: "pk-6",
+    slot: "Snack",
+    name: "Roasted Chana & Fresh Guava / Apple",
+    cuisine: "pakistani",
+    budget: "budget",
+    calories: 190,
+    protein: 8,
+    carbs: 32,
+    fats: 3,
+    fibre: 7,
+    diet: ["balanced", "vegetarian", "halal"],
+    allergens: [],
+    prepMinutes: 2,
+    ingredients: ["30g roasted kala chana", "1 medium apple or guava"],
+    portionNote: "1 handful roasted chana + 1 fruit (estimated)",
+  },
+  {
     id: "m1",
     slot: "Breakfast",
     name: "Greek Yogurt Parfait with Berries & Chia",
+    cuisine: "international",
+    budget: "moderate",
     calories: 340,
     protein: 24,
     carbs: 38,
     fats: 9,
-    diet: ["balanced", "high_protein", "vegetarian"],
+    fibre: 7,
+    diet: ["balanced", "high_protein", "vegetarian", "halal"],
+    allergens: ["dairy", "tree_nuts"],
     prepMinutes: 5,
     ingredients: ["200g Greek yogurt", "1/2 cup blueberries", "1 tbsp chia seeds", "1 tbsp almonds"],
+    portionNote: "1 bowl (280g) (estimated)",
   },
   {
     id: "m2",
     slot: "Breakfast",
-    name: "Spinach & Egg White Omelette with Avocado",
+    name: "Spinach & Egg Omelette with Avocado",
+    cuisine: "international",
+    budget: "moderate",
     calories: 320,
-    protein: 28,
+    protein: 26,
     carbs: 10,
-    fats: 18,
-    diet: ["balanced", "high_protein", "low_carb", "vegetarian"],
+    fats: 19,
+    fibre: 5,
+    diet: ["balanced", "high_protein", "low_carb", "vegetarian", "halal"],
+    allergens: ["eggs"],
     prepMinutes: 10,
-    ingredients: ["4 egg whites + 1 whole egg", "1 cup spinach", "1/4 avocado", "Olive oil spray"],
-  },
-  {
-    id: "m3",
-    slot: "Breakfast",
-    name: "Oatmeal Bowl with Banana & Peanut Butter",
-    calories: 410,
-    protein: 15,
-    carbs: 58,
-    fats: 13,
-    diet: ["balanced", "vegetarian"],
-    prepMinutes: 8,
-    ingredients: ["1/2 cup rolled oats", "1 cup almond milk", "1/2 banana", "1 tbsp peanut butter"],
+    ingredients: ["2 whole eggs + 2 whites", "1 cup spinach", "1/4 avocado"],
+    portionNote: "1 omelette + 1/4 avocado (estimated)",
   },
   {
     id: "m4",
     slot: "Lunch",
     name: "Grilled Chicken Quinoa Power Bowl",
+    cuisine: "international",
+    budget: "moderate",
     calories: 520,
     protein: 44,
     carbs: 46,
     fats: 16,
-    diet: ["balanced", "high_protein"],
+    fibre: 8,
+    diet: ["balanced", "high_protein", "halal"],
+    allergens: [],
     prepMinutes: 20,
     ingredients: ["160g chicken breast", "3/4 cup cooked quinoa", "Cucumber & cherry tomatoes", "Lemon-olive dressing"],
-  },
-  {
-    id: "m5",
-    slot: "Lunch",
-    name: "Chickpea & Roasted Veggie Salad with Feta",
-    calories: 450,
-    protein: 19,
-    carbs: 52,
-    fats: 17,
-    diet: ["balanced", "vegetarian"],
-    prepMinutes: 15,
-    ingredients: ["1 cup chickpeas", "Mixed greens", "Bell peppers", "30g feta cheese"],
+    portionNote: "1 large bowl (380g) (estimated)",
   },
   {
     id: "m6",
-    slot: "Lunch",
-    name: "Grilled Salmon & Cauliflower Rice Bowl",
-    calories: 490,
-    protein: 38,
-    carbs: 14,
-    fats: 30,
-    diet: ["high_protein", "low_carb"],
-    prepMinutes: 18,
-    ingredients: ["150g salmon fillet", "1.5 cups cauliflower rice", "Steamed broccoli", "Garlic herb butter"],
-  },
-  {
-    id: "m7",
-    slot: "Snack",
-    name: "Apple Slices with Almond Butter",
-    calories: 210,
-    protein: 6,
-    carbs: 24,
-    fats: 11,
-    diet: ["balanced", "vegetarian"],
-    prepMinutes: 3,
-    ingredients: ["1 medium apple", "1.5 tbsp almond butter"],
-  },
-  {
-    id: "m8",
-    slot: "Snack",
-    name: "Roasted Chickpeas & Cottage Cheese Cup",
-    calories: 230,
-    protein: 20,
-    carbs: 18,
-    fats: 7,
-    diet: ["balanced", "high_protein", "vegetarian"],
-    prepMinutes: 2,
-    ingredients: ["150g low-fat cottage cheese", "1/4 cup roasted chickpeas", "Pinch of black pepper"],
-  },
-  {
-    id: "m9",
-    slot: "Snack",
-    name: "Mixed Walnuts & Cucumber Sticks",
-    calories: 190,
-    protein: 6,
-    carbs: 6,
-    fats: 16,
-    diet: ["low_carb", "vegetarian", "balanced"],
-    prepMinutes: 2,
-    ingredients: ["25g raw walnuts", "1 sliced cucumber", "Sea salt"],
-  },
-  {
-    id: "m10",
     slot: "Dinner",
     name: "Herb-Baked Salmon with Sweet Potato & Greens",
-    calories: 560,
-    protein: 40,
-    carbs: 42,
-    fats: 24,
-    diet: ["balanced", "high_protein"],
+    cuisine: "international",
+    budget: "flexible",
+    calories: 540,
+    protein: 38,
+    carbs: 40,
+    fats: 23,
+    fibre: 6,
+    diet: ["balanced", "high_protein", "halal"],
+    allergens: ["fish"],
     prepMinutes: 25,
-    ingredients: ["160g salmon", "150g roasted sweet potato", "Asparagus spears", "Lemon & dill"],
-  },
-  {
-    id: "m11",
-    slot: "Dinner",
-    name: "Lentil Dal with Brown Rice & Steamed Spinach",
-    calories: 480,
-    protein: 22,
-    carbs: 72,
-    fats: 10,
-    diet: ["balanced", "vegetarian"],
-    prepMinutes: 25,
-    ingredients: ["1 cup cooked red lentils", "3/4 cup brown rice", "1 cup spinach", "Turmeric & cumin"],
-  },
-  {
-    id: "m12",
-    slot: "Dinner",
-    name: "Zucchini Noodles with Turkey Meatballs",
-    calories: 440,
-    protein: 42,
-    carbs: 16,
-    fats: 22,
-    diet: ["high_protein", "low_carb"],
-    prepMinutes: 20,
-    ingredients: ["160g lean turkey meatballs", "2 cups spiralized zucchini", "Sugar-free marinara"],
+    ingredients: ["160g salmon fillet", "150g roasted sweet potato", "Steamed green beans", "Lemon & dill"],
+    portionNote: "1 fillet + 150g sweet potato (estimated)",
   },
 ];
+
+export function filterSafeMeals(meals: MealItem[], profile: Partial<UserProfile>): MealItem[] {
+  const allergies = (profile.allergies || []).map((a) => a.toLowerCase());
+  const dislikes = (profile.dislikes || []).map((d) => d.toLowerCase());
+
+  return meals.filter((meal) => {
+    const hasAllergen = meal.allergens.some((al) => allergies.includes(al.toLowerCase()));
+    if (hasAllergen) return false;
+
+    const hasDislike = dislikes.some(
+      (dis) =>
+        dis &&
+        (meal.name.toLowerCase().includes(dis) ||
+          meal.ingredients.some((ing) => ing.toLowerCase().includes(dis)))
+    );
+    if (hasDislike) return false;
+
+    if (profile.cuisine && profile.cuisine !== "all" && meal.cuisine !== profile.cuisine) {
+      return false;
+    }
+    return true;
+  });
+}
 
 export function calculateDailyTargets(params: {
   age: number;
@@ -176,38 +262,48 @@ export function calculateDailyTargets(params: {
       : 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
 
   let tdee = Math.round(bmr * activity);
-  if (goal === "weight_loss") tdee = Math.max(1200, tdee - 450);
-  if (goal === "muscle_gain") tdee = tdee + 350;
-  if (goal === "diabetes_friendly") tdee = Math.max(1400, tdee - 150);
+  if (goal === "weight_loss") tdee = Math.max(1300, tdee - 400);
+  if (goal === "muscle_gain") tdee = tdee + 300;
 
-  const proteinG = Math.round((tdee * (goal === "muscle_gain" ? 0.3 : 0.25)) / 4);
+  const proteinG = Math.round((tdee * (goal === "muscle_gain" ? 0.28 : 0.24)) / 4);
   const fatsG = Math.round((tdee * 0.28) / 9);
-  const carbsG = Math.max(50, Math.round((tdee - proteinG * 4 - fatsG * 9) / 4));
+  const carbsG = Math.max(60, Math.round((tdee - proteinG * 4 - fatsG * 9) / 4));
+  const fibreG = 28;
 
-  return { calories: tdee, protein: proteinG, carbs: carbsG, fats: fatsG };
+  return { calories: tdee, protein: proteinG, carbs: carbsG, fats: fatsG, fibre: fibreG };
 }
 
-export function generateDailyMealPlan(diet: DietType): MealItem[] {
+export function generateDailyMealPlan(diet: DietType, profile?: Partial<UserProfile>): MealItem[] {
+  const safePool = filterSafeMeals(MEAL_DATABASE, profile || {});
+  const pool = safePool.length > 0 ? safePool : MEAL_DATABASE;
   const slots: Array<MealItem["slot"]> = ["Breakfast", "Lunch", "Snack", "Dinner"];
   return slots.map((slot) => {
-    const matches = MEAL_DATABASE.filter((m) => m.slot === slot && m.diet.includes(diet));
-    return matches[0] || MEAL_DATABASE.find((m) => m.slot === slot)!;
+    const matches = pool.filter((m) => m.slot === slot && m.diet.includes(diet));
+    return matches[0] || pool.find((m) => m.slot === slot) || MEAL_DATABASE.find((m) => m.slot === slot)!;
   });
 }
 
-export function askNutritionist(question: string): string {
+export function askNutritionist(question: string, profile?: Partial<UserProfile>): string {
   const q = question.toLowerCase();
-  if (q.includes("weight loss") || q.includes("lose weight") || q.includes("fat")) {
-    return "Focus on a moderate 400–500 kcal daily deficit with high protein (25–30% of calories) and high-fiber vegetables to stay full longer.";
+  const allergyNote =
+    profile?.allergies && profile.allergies.length > 0
+      ? ` (Respecting your saved allergies: ${profile.allergies.join(", ")}.)`
+      : "";
+
+  if (q.includes("pregnan") || q.includes("diabet") || q.includes("disease") || q.includes("eating disorder") || q.includes("medication")) {
+    return "For pregnancy, chronic conditions, medication-related diets, or medical concerns, please consult a registered dietitian or healthcare professional for personalized medical guidance. I can help with general balanced meal organization.";
   }
-  if (q.includes("protein") || q.includes("muscle")) {
-    return "Aim for 1.6–2.0g of protein per kg of body weight spread across 3–4 meals—such as Greek yogurt, eggs, grilled chicken, salmon, lentils, or cottage cheese.";
+  if (q.includes("pakistani") || q.includes("roti") || q.includes("daal") || q.includes("biryani") || q.includes("desi")) {
+    return `You can build balanced Pakistani meals by pairing 1 whole wheat chapati with 1 bowl of masoor/chana daal and kachumber salad, or light-oil chicken biryani with cucumber raita. Values are estimates and depend on home preparation.${allergyNote}`;
   }
-  if (q.includes("diabetes") || q.includes("sugar") || q.includes("carb")) {
-    return "Pair complex, low-glycemic carbs (quinoa, lentils, oats, non-starchy veggies) with lean protein and healthy fats to keep blood sugar steady.";
+  if (q.includes("weight loss") || q.includes("lose weight")) {
+    return `Sustainable weight management works best with a gentle 300–400 kcal deficit, high-fibre foods (daal, vegetables, oats), and adequate protein—never extreme restriction.${allergyNote}`;
+  }
+  if (q.includes("protein")) {
+    return `Good protein sources in our database include eggs, chicken breast, salmon, masoor daal, chickpeas (chana), and Greek yogurt.${allergyNote}`;
   }
   if (q.includes("snack")) {
-    return "Smart snacks under 250 kcal: apple slices with almond butter, roasted chickpeas, Greek yogurt with berries, or cucumber with walnuts.";
+    return `Balanced snack options from our database: roasted kala chana with an apple/guava (~190 kcal) or Greek yogurt with berries.${allergyNote}`;
   }
-  return "A balanced plate is 1/2 non-starchy vegetables, 1/4 lean protein, and 1/4 whole grains with a thumb-sized portion of healthy fats. Use the Meal Planner to customize your daily targets!";
+  return `A practical approach is combining whole grains (chapati, brown rice, quinoa), lean or plant protein (daal, chana, chicken, eggs), and fresh vegetables. All calorie values shown are estimates.${allergyNote}`;
 }
