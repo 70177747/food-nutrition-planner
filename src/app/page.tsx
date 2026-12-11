@@ -88,27 +88,27 @@ export default function NutriMateHomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Top NutriMate AI Banner */}
-      <section className="rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#ECFDF5] via-white to-[#F0FDF4] p-6 shadow-sm sm:p-8">
+      {/* Top NutriMate AI Dark Banner */}
+      <section className="rounded-2xl border border-emerald-700/50 bg-gradient-to-r from-[#07261E] via-[#064E3B] to-[#07261E] p-6 text-white shadow-lg sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <NutriLogo className="h-14 w-14 shadow-sm" />
+            <NutriLogo className="h-14 w-14 shadow-md" />
             <div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#14532D] sm:text-4xl">
-                NutriMate <span className="text-[#16A34A]">AI</span>
+              <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                NutriMate <span className="text-emerald-400">AI</span>
               </h1>
-              <p className="text-sm font-medium text-slate-600">
+              <p className="text-sm font-medium text-emerald-100">
                 Your Personal AI Nutrition Planner
               </p>
-              <p className="mt-1 text-xs font-semibold tracking-wide text-emerald-700">
+              <p className="mt-1 text-xs font-semibold tracking-wide text-emerald-300">
                 Plan · Track · Eat Healthy · Live Better
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-right shadow-sm">
-            <p className="text-xs font-bold text-[#14532D]">Smart Nutrition.</p>
-            <p className="text-xs font-semibold text-[#16A34A]">Healthier You. 💚</p>
+          <div className="rounded-xl border border-emerald-500/30 bg-[#051813]/80 px-4 py-2.5 text-right shadow-sm">
+            <p className="text-xs font-bold text-white">Smart Nutrition.</p>
+            <p className="text-xs font-semibold text-emerald-400">Healthier You. 💚</p>
           </div>
         </div>
       </section>
