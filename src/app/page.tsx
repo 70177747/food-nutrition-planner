@@ -88,17 +88,17 @@ export default function NutriMateHomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Top NutriMate AI Dark Banner */}
+      {/* Top NutriMate Dark Banner */}
       <section className="rounded-2xl border border-emerald-700/50 bg-gradient-to-r from-[#07261E] via-[#064E3B] to-[#07261E] p-6 text-white shadow-lg sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <NutriLogo className="h-14 w-14 shadow-md" />
             <div>
               <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                NutriMate <span className="text-emerald-400">AI</span>
+                NutriMate
               </h1>
               <p className="text-sm font-medium text-emerald-100">
-                Your Personal AI Nutrition Planner
+                Your Personal Nutrition Planner
               </p>
               <p className="mt-1 text-xs font-semibold tracking-wide text-emerald-300">
                 Plan · Track · Eat Healthy · Live Better
@@ -115,7 +115,7 @@ export default function NutriMateHomePage() {
               href="/coach"
               className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 shadow-sm transition hover:bg-emerald-400"
             >
-              Tell AI Your Goal → Get Diet + Exercise Plan
+              Tell Us Your Goal → Get Diet + Exercise Plan
             </Link>
           </div>
         </div>
@@ -123,14 +123,14 @@ export default function NutriMateHomePage() {
 
       {/* 6 Core Feature Cards (Matching Reference Layout) */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {/* 1. AI Meal Planner */}
+        {/* 1. Meal Planner */}
         <Link
           href="/planner"
           className="group flex flex-col justify-between rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
         >
           <div>
             <div className="flex items-center gap-2 text-sm font-bold text-[#14532D]">
-              <Calendar className="h-4 w-4 text-[#16A34A]" /> AI Meal Planner
+              <Calendar className="h-4 w-4 text-[#16A34A]" /> Meal Planner
             </div>
             <p className="mt-0.5 text-xs text-slate-500">Personalized 7-day meal plans</p>
           </div>
@@ -230,14 +230,14 @@ export default function NutriMateHomePage() {
           </div>
         </Link>
 
-        {/* 5. AI Nutrition Assistant */}
+        {/* 5. Nutrition Assistant */}
         <Link
           href="/assistant"
           className="group flex flex-col justify-between rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
         >
           <div>
             <div className="flex items-center gap-2 text-sm font-bold text-[#14532D]">
-              <MessageSquare className="h-4 w-4 text-[#16A34A]" /> AI Nutrition Assistant
+              <MessageSquare className="h-4 w-4 text-[#16A34A]" /> Nutrition Assistant
             </div>
             <p className="mt-0.5 text-xs text-slate-500">Ask anything about food</p>
           </div>

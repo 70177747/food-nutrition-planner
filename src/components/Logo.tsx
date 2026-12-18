@@ -1,6 +1,6 @@
 export function NutriLogo({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" fill="none" className={className} aria-label="NutriMate AI Logo">
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-label="NutriMate Logo">
       <rect width="48" height="48" rx="12" fill="#FAF8F2" stroke="#E7E5D8" strokeWidth="1.4" />
       {/* Bottom Warm Brown & Orange Bowl Swooshes */}
       <path

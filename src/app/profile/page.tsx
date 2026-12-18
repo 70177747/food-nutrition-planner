@@ -205,7 +205,7 @@ export default function ProfilePage() {
             className="mt-0.5 accent-[#16A34A]"
           />
           <span>
-            I consent to NutriMate AI using my saved preferences and optional food images to generate estimated meal plans. I understand nutrition values are estimates and not medical advice.
+            I consent to NutriMate using my saved preferences and optional food images to generate estimated meal plans. I understand nutrition values are estimates and not medical advice.
           </span>
         </label>
 

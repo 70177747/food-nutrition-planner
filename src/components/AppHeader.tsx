@@ -23,13 +23,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/coach", label: "AI Coach & Exercise", icon: Dumbbell },
+  { href: "/coach", label: "Diet & Exercise Coach", icon: Dumbbell },
   { href: "/planner", label: "Meal Planner", icon: Calendar },
   { href: "/tracker", label: "Tracker", icon: Flame },
   { href: "/scanner", label: "Scanner", icon: Camera },
   { href: "/recipes", label: "Recipes", icon: Utensils },
   { href: "/grocery", label: "Grocery", icon: ShoppingCart },
-  { href: "/assistant", label: "AI Assistant", icon: MessageSquare },
+  { href: "/assistant", label: "Nutrition Assistant", icon: MessageSquare },
   { href: "/progress", label: "Progress", icon: TrendingUp },
   { href: "/profile", label: "Profile", icon: UserCheck },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -57,9 +57,9 @@ export function AppHeader() {
               <NutriLogo className="h-10 w-10 shadow-md" />
               <div className="leading-tight">
                 <span className="text-base font-bold tracking-tight">
-                  NutriMate <span className="text-lime-500">AI</span>
+                  NutriMate
                 </span>
-                <p className="text-[10px] font-medium opacity-75">Your Personal AI Nutrition Planner</p>
+                <p className="text-[10px] font-medium opacity-75">Your Personal Nutrition Planner</p>
               </div>
             </Link>
           </div>
@@ -91,7 +91,7 @@ export function AppHeader() {
               <div className="flex items-center gap-2.5">
                 <NutriLogo className="h-9 w-9" />
                 <span className="text-base font-bold">
-                  NutriMate <span className="text-lime-500">AI</span>
+                  NutriMate
                 </span>
               </div>
               <button

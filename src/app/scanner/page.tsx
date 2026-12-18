@@ -109,7 +109,7 @@ export default function FoodScannerPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-[#14532D]">
-              <Camera className="h-3.5 w-3.5" /> AI Food Scanner (Estimated)
+              <Camera className="h-3.5 w-3.5" /> Food Scanner (Estimated)
             </span>
             <h1 className="mt-2 text-2xl font-bold text-[#14532D]">Scan &amp; Confirm Your Meal</h1>
             <p className="text-sm text-slate-600">

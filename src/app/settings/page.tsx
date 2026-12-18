@@ -37,7 +37,7 @@ export default function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "nutrimate-ai-my-data.json";
+    a.download = "nutrimate-my-data.json";
     a.click();
     URL.revokeObjectURL(url);
     setMessage("Your data has been exported as JSON.");
@@ -130,7 +130,7 @@ export default function SettingsPage() {
         </div>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-slate-600">
           <li>All calorie, macro, and portion values are estimates and depend on home preparation and serving sizes.</li>
-          <li>NutriMate AI does not provide medical diagnoses, disease treatment, or extreme weight-loss plans.</li>
+          <li>NutriMate does not provide medical diagnoses, disease treatment, or extreme weight-loss plans.</li>
           <li>For pregnancy, minors, chronic conditions, medication-related diets, or eating disorders, please consult a qualified healthcare professional.</li>
         </ul>
       </div>

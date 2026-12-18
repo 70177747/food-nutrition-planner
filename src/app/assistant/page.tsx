@@ -21,7 +21,7 @@ export default function NutritionistAssistantPage() {
     {
       role: "assistant",
       content:
-        "Hello! I'm NutriPlan AI, your personal nutritionist. Ask me about weight loss, high-protein meals, balanced macros, or healthy snacks.",
+        "Hello! I'm NutriMate, your personal nutritionist. Ask me about weight loss, high-protein meals, balanced macros, or healthy snacks.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -42,7 +42,7 @@ export default function NutritionistAssistantPage() {
       <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-[#064E3B]" />
-          <h1 className="text-2xl font-bold text-[#064E3B]">AI Nutritionist Assistant</h1>
+          <h1 className="text-2xl font-bold text-[#064E3B]">Nutritionist Assistant</h1>
         </div>
         <p className="mt-1 text-sm text-slate-600">
           Evidence-based guidance for meal timing, macros, and healthy food swaps.

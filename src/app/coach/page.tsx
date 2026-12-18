@@ -169,10 +169,10 @@ export default function CoachPage() {
     <div className="space-y-6">
       <div className="rounded-2xl border border-emerald-700/40 bg-gradient-to-r from-[#07261E] via-[#064E3B] to-[#07261E] p-6 text-white shadow-md">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-200">
-          <Sparkles className="h-3.5 w-3.5" /> AI Diet &amp; Exercise Coach
+          <Sparkles className="h-3.5 w-3.5" /> Diet &amp; Exercise Coach
         </span>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
-          Tell AI Your Goal &amp; Get a Followable Diet + Exercise Plan
+          Tell Us Your Goal &amp; Get a Followable Diet + Exercise Plan
         </h1>
         <p className="mt-1 text-sm text-emerald-100/90">
           Share why you want to diet or your health concern, and follow your personalized daily food + workout checklist.
@@ -251,12 +251,12 @@ export default function CoachPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: User tells AI their issue/goal */}
+        {/* Left: User shares their issue/goal */}
         <form
           onSubmit={handleGenerate}
           className="space-y-4 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm lg:col-span-5"
         >
-          <h2 className="text-base font-bold text-[#14532D]">1. Tell AI Your Problem / Goal</h2>
+          <h2 className="text-base font-bold text-[#14532D]">1. Share Your Problem / Goal</h2>
 
           <div className="flex flex-wrap gap-1.5">
             {ISSUE_CHIPS.map((chip) => (

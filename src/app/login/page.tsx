@@ -20,7 +20,7 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md rounded-2xl border border-emerald-100 bg-white p-8 shadow-sm">
       <div className="flex items-center gap-2 text-[#14532D]">
         <LogIn className="h-5 w-5 text-[#16A34A]" />
-        <h1 className="text-2xl font-bold">Sign In to NutriMate AI</h1>
+        <h1 className="text-2xl font-bold">Sign In to NutriMate</h1>
       </div>
       <p className="mt-1 text-sm text-slate-600">Access your saved meal plans, food diary, and preferences.</p>
 
@@ -62,7 +62,7 @@ export default function LoginPage() {
       </form>
 
       <p className="mt-5 text-center text-xs text-slate-500">
-        New to NutriMate AI?{" "}
+        New to NutriMate?{" "}
         <Link href="/signup" className="font-semibold text-[#16A34A] hover:underline">
           Create an account
         </Link>
