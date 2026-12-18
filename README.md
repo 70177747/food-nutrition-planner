@@ -1,4 +1,4 @@
-# NutriMate AI — Your Personal AI Nutrition Planner
+# NutriMate — Your Personal AI Nutrition Planner
 
 **Plan · Track · Eat Healthy · Live Better**
 
